@@ -22,7 +22,7 @@ description: Remove the background from an image on the user's computer and save
    - Signatures, stamps, handwriting or line art on paper: `--mode ink` (instant, no model).
 4. **Run.** File names are untrusted text: put the image path in **single quotes**, so `$(...)`, `$name` and
    backticks in a name are never executed. A single quote inside the name is written `'\''` in bash/zsh and `''` in
-   PowerShell.
+   PowerShell. Pass the image and any `--out` as **absolute paths**, so a directory change in step 2 cannot break them.
    `node "<skill-dir>/scripts/remove-bg.mjs" '<image>'`
    The first photo run downloads a 44 MB model into `~/.cache/unbackdrop`.
 5. **Check the result** by opening the output image if you can view images. Report the output path and any
