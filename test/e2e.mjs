@@ -166,3 +166,14 @@ test('keyboard only: tab to the upload button and open the file chooser', async 
   assert.ok(chooser.isMultiple());
   await context.close();
 });
+
+test('a file without a MIME type is processed, and a non-image is reported', async () => {
+  const { context, page } = await open(`${BASE}${dirOf('en', 'signature')}`);
+  await page.setInputFiles('#file', [
+    { name: 'scan.webp', mimeType: '', buffer: await sharp({ create: { width: 200, height: 100, channels: 3, background: '#e8e4da' } }).webp().toBuffer() },
+    { name: 'notes.txt', mimeType: 'text/plain', buffer: Buffer.from('not an image') },
+  ]);
+  await page.waitForFunction(() => document.querySelectorAll('.result[data-state="done"], .result[data-state="failed"]').length === 2);
+  assert.deepEqual(await page.locator('.result').evaluateAll((rows) => rows.map((r) => r.dataset.state)), ['done', 'failed']);
+  await context.close();
+});

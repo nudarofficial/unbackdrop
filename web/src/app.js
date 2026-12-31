@@ -184,7 +184,8 @@ function add(file) {
   enqueue(item);
 }
 
-const addAll = (files) => [...files].filter((f) => f.type.startsWith('image/') || /\.(heic|heif|avif)$/i.test(f.name)).forEach(add);
+// No filtering by MIME type: some systems report none for WebP or AVIF. A file that cannot be decoded says so.
+const addAll = (files) => [...files].forEach(add);
 
 $('#file').addEventListener('change', (e) => { addAll(e.target.files); e.target.value = ''; });
 addEventListener('paste', (e) => addAll(e.clipboardData.files));
