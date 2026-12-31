@@ -33,3 +33,13 @@ test('a wrong extension or a conflicting --format is refused', () => {
 test('an existing output is not overwritten', () => {
   assert.equal(run().status, 1);
 });
+
+test('a model download that fails the checksum is rejected and nothing is kept', () => {
+  const cache = path.join(dir, 'cache');
+  const fake = 'data:text/javascript,globalThis.fetch=async()=>new Response("not the model")';
+  const result = spawnSync(process.execPath, ['--import', fake, cli, input, '--out', path.join(dir, 'p.png')], { encoding: 'utf8', env: { ...process.env, UNBACKDROP_CACHE: cache } });
+  assert.equal(result.status, 1);
+  assert.match(result.stderr, /checksum/);
+  assert.equal(existsSync(path.join(cache, 'ormbg-int8.onnx')), false);
+  assert.equal(existsSync(path.join(dir, 'p.png')), false);
+});

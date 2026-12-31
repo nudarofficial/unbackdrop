@@ -151,3 +151,18 @@ test('bulk: a batch of twelve-megapixel images, then download all', { timeout: 6
   assert.deepEqual(errors, []);
   await context.close();
 });
+
+test('keyboard only: tab to the upload button and open the file chooser', async () => {
+  const { context, page } = await open(`${BASE}${dirOf('en', 'signature')}`);
+  let found = false;
+  for (let i = 0; i < 30 && !found; i++) {
+    await page.keyboard.press('Tab');
+    found = await page.evaluate(() => document.activeElement?.id === 'file');
+  }
+  assert.ok(found, 'file input is reachable with Tab');
+  const outline = await page.evaluate(() => getComputedStyle(document.querySelector('#file').parentElement).outlineStyle);
+  assert.equal(outline, 'solid', 'focus is visible on the button');
+  const [chooser] = await Promise.all([page.waitForEvent('filechooser'), page.keyboard.press('Enter')]);
+  assert.ok(chooser.isMultiple());
+  await context.close();
+});

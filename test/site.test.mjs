@@ -8,7 +8,7 @@ import path from 'node:path';
 const root = path.resolve(import.meta.dirname, '..');
 const SITE = process.env.TEST_SITE_URL || 'https://example.test/sub/';
 const BASE = new URL(SITE).pathname;
-execFileSync(process.execPath, [path.join(root, 'web/build.mjs')], { env: { ...process.env, SITE_URL: SITE, GOOGLE_SITE_VERIFICATION: 'tok', INDEXNOW_KEY: 'abc123', OUT_DIR: 'dist-test' } });
+execFileSync(process.execPath, [path.join(root, 'web/build.mjs')], { env: { ...process.env, SITE_URL: SITE, GOOGLE_SITE_VERIFICATION: 'tok', REPO_URL: 'https://github.com/example/unbackdrop', INDEXNOW_KEY: 'abc123', OUT_DIR: 'dist-test' } });
 const read = (f) => readFileSync(path.join(root, 'dist-test', f), 'utf8');
 const sitemap = read('sitemap.xml');
 const urls = [...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map((m) => m[1]);
