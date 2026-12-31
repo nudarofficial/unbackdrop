@@ -1,0 +1,5 @@
+description = "Remove the background from an image file"
+prompt = """
+Use the remove-background skill on this input: {{args}}
+If no file path was given, ask for one. Do not claim success without an output file.
+"""

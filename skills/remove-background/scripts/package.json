@@ -1,0 +1,13 @@
+{
+  "name": "remove-background-skill",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=20.11" },
+  "license": "MIT",
+  "dependencies": {
+    "heic-decode": "2.1.0",
+    "onnxruntime-node": "1.31.1",
+    "sharp": "0.35.6"
+  }
+}
