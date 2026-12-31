@@ -73,8 +73,8 @@ test('photo: upload, cut out, download, nothing uploaded (WebAssembly)', { timeo
   await context.close();
 });
 
-test('photo: default backend also works', { timeout: 600000 }, async () => {
-  const { context, page, errors } = await open(BASE);
+test('photo: the opt-in WebGPU request still produces a result', { timeout: 600000 }, async () => {
+  const { context, page, errors } = await open(`${BASE}?backend=webgpu`);
   const started = Date.now();
   await page.setInputFiles('#file', PHOTO);
   await page.waitForSelector('.result[data-state="done"], .result[data-state="failed"]', { timeout: 500000 });
@@ -134,5 +134,20 @@ test('theme switch persists and language switch navigates', async () => {
   assert.notEqual(await paper(), light);
   await Promise.all([page.waitForURL(/\/es\/$/), page.selectOption('#lang', { label: 'Español' })]);
   assert.equal(await page.getAttribute('html', 'lang'), 'es');
+  await context.close();
+});
+
+test('bulk: a batch of twelve-megapixel images, then download all', { timeout: 600000 }, async () => {
+  const { context, page, errors } = await open(`${BASE}${dirOf('en', 'signature')}`);
+  const paper = await sharp({ create: { width: 4000, height: 3000, channels: 3, background: '#e8e4da' } })
+    .composite([{ input: { create: { width: 2000, height: 40, channels: 3, background: '#1c2a7a' } }, left: 1000, top: 1500 }]).jpeg().toBuffer();
+  const names = [];
+  page.on('download', (d) => names.push(d.suggestedFilename()));
+  await page.setInputFiles('#file', Array.from({ length: 10 }, (_, i) => ({ name: `p${i}.jpg`, mimeType: 'image/jpeg', buffer: paper })));
+  await page.waitForFunction(() => document.querySelectorAll('.result[data-state="done"]').length === 10, null, { timeout: 500000 });
+  await page.click('#all');
+  await page.waitForTimeout(8000);
+  assert.deepEqual(names.sort(), Array.from({ length: 10 }, (_, i) => `p${i}-nobg.png`));
+  assert.deepEqual(errors, []);
   await context.close();
 });

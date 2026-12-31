@@ -121,3 +121,64 @@ export function inkCutout(rgba, width, height, sensitivity = 0.5) {
   }
   return rgba;
 }
+
+function boxBlur(src, width, height, radius) {
+  const tmp = new Float32Array(src.length), out = new Float32Array(src.length);
+  const pass = (from, to, length, lines, step, stride) => {
+    for (let l = 0; l < lines; l++) {
+      const start = l * stride;
+      let sum = 0, count = 0;
+      for (let i = 0; i < Math.min(radius, length); i++) { sum += from[start + i * step]; count++; }
+      for (let i = 0; i < length; i++) {
+        if (i + radius < length) { sum += from[start + (i + radius) * step]; count++; }
+        if (i - radius - 1 >= 0) { sum -= from[start + (i - radius - 1) * step]; count--; }
+        to[start + i * step] = sum / count;
+      }
+    }
+  };
+  pass(src, tmp, width, height, 1, width);
+  pass(tmp, out, height, width, width, 1);
+  return out;
+}
+
+/**
+ * Remove old background colour from semi-transparent edge pixels (fringes around hair).
+ * Foreground and background colours are estimated on a small copy to keep memory low.
+ */
+export function cleanEdges(rgba, width, height) {
+  const scale = Math.min(1, 512 / Math.max(width, height));
+  const w = Math.max(1, Math.round(width * scale)), h = Math.max(1, Math.round(height * scale));
+  const n = w * h;
+  const alpha = new Float32Array(n), inverse = new Float32Array(n);
+  const front = [0, 1, 2].map(() => new Float32Array(n));
+  const back = [0, 1, 2].map(() => new Float32Array(n));
+  for (let y = 0; y < h; y++) {
+    for (let x = 0; x < w; x++) {
+      const i = y * w + x;
+      const p = (Math.floor(((y + 0.5) * height) / h) * width + Math.floor(((x + 0.5) * width) / w)) * 4;
+      const a = rgba[p + 3] / 255;
+      // Only confident pixels vote, so mixed edge colours do not pollute the estimates.
+      const f = a * a * a, b = (1 - a) * (1 - a) * (1 - a);
+      alpha[i] = f; inverse[i] = b;
+      for (let c = 0; c < 3; c++) { front[c][i] = rgba[p + c] * f; back[c][i] = rgba[p + c] * b; }
+    }
+  }
+  const radius = 12;
+  const wa = boxBlur(alpha, w, h, radius), wb = boxBlur(inverse, w, h, radius);
+  const fg = front.map((v) => boxBlur(v, w, h, radius)), bg = back.map((v) => boxBlur(v, w, h, radius));
+  for (let y = 0; y < height; y++) {
+    const row = Math.min(h - 1, Math.floor((y * h) / height)) * w;
+    for (let x = 0; x < width; x++) {
+      const p = (y * width + x) * 4;
+      const a = rgba[p + 3] / 255;
+      if (a <= 0.02 || a >= 0.98) continue;
+      const i = row + Math.min(w - 1, Math.floor((x * w) / width));
+      if (wa[i] < 1e-4 || wb[i] < 1e-4) continue;
+      for (let c = 0; c < 3; c++) {
+        const f = fg[c][i] / wa[i], b = bg[c][i] / wb[i];
+        rgba[p + c] = Math.round(Math.min(255, Math.max(0, f + a * (rgba[p + c] - a * f - (1 - a) * b))));
+      }
+    }
+  }
+  return rgba;
+}

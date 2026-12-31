@@ -39,7 +39,8 @@ async function createSession(backend, progress) {
 }
 
 async function start(forced, progress) {
-  const adapter = forced === 'wasm' ? null : await navigator.gpu?.requestAdapter().catch(() => null);
+  // WebGPU has not been verified on real hardware yet, so it is opt-in: ?backend=webgpu
+  const adapter = forced === 'webgpu' ? await navigator.gpu?.requestAdapter().catch(() => null) : null;
   if (adapter?.features.has('shader-f16')) {
     try { return await createSession('webgpu', progress); } catch (error) { console.warn('WebGPU unavailable', error); }
   }

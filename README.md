@@ -30,7 +30,7 @@ Attach an image **as a file path** (drag it into the terminal). A pasted image t
 Without an agent:
 
 ```sh
-npm ci --prefix skills/remove-background/scripts
+npm ci --prefix skills/remove-background/scripts --onnxruntime-node-install=skip
 node skills/remove-background/scripts/remove-bg.mjs photo.jpg
 node skills/remove-background/scripts/remove-bg.mjs signature.jpg --mode ink
 ```
@@ -53,14 +53,15 @@ Downloads are pinned to a revision and verified by SHA-256.
 
 - Tested on only 10 openly licensed images. Good on portraits, pets and products; weak on grainy old photos.
 - Single-threaded in the browser on hosts without cross-origin isolation headers. On a 2016 laptop (i7-6600U) a photo takes about 20 s.
-- `--hd` needs a lot of memory; it did not finish in reasonable time on an 8 GB machine.
+- `--hd` gives better edges but is slow without a strong machine: 5.5 minutes for one photo on the same laptop.
+- WebGPU is experimental and off by default (`?backend=webgpu`); it has not been verified on real hardware.
 - Translations have not been reviewed by native speakers.
 
 ## Develop
 
 ```sh
 npm ci
-npm ci --prefix skills/remove-background/scripts
+npm ci --prefix skills/remove-background/scripts --onnxruntime-node-install=skip
 npm run build && npm test
 npm run test:e2e   # needs Google Chrome; downloads the model
 npm run serve      # http://localhost:4173

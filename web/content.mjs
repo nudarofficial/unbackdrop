@@ -15,7 +15,7 @@ export const t = {
       note: 'Your images stay on this device. The first photo downloads the model and runtime, about 60 MB.',
       downloading: 'Downloading the model', working: 'Removing the background', done: 'Done', download: 'Download', original: 'Show original',
       cutout: 'Show cutout', remove: 'Remove', all: 'Download all', failed: 'This image could not be processed.',
-      unsupported: 'Your browser cannot read this file type.', tooBig: 'Image scaled down to 24 megapixels to fit in memory.',
+      unsupported: 'Your browser cannot read this file type.', tooBig: 'Image scaled down to fit in memory.',
       theme: 'Theme', auto: 'Auto', light: 'Light', dark: 'Dark', language: 'Language', noscript: 'The tool needs JavaScript. The rest of this page works without it.',
       questions: 'Questions', skill: 'Use it from your coding agent', source: 'Source code', before: 'Before', after: 'After',
       demoAlt: 'Woman with curly hair', credit: 'Sample photo: CC0, via Openverse.',
@@ -23,10 +23,10 @@ export const t = {
     },
     home: {
       slug: '', title: 'Free Background Remover: No Upload, No Sign-up', h1: 'Remove backgrounds on your device',
-      desc: 'Remove image backgrounds free in your browser. Full resolution, no watermark, no account. Your photos are never uploaded. Open source.',
-      lead: 'Free, full resolution, no account. Your photos are never uploaded.',
+      desc: 'Remove image backgrounds free in your browser. Up to 24 MP, no watermark, no account. Your photos are never uploaded. Open source.',
+      lead: 'Free, no watermark, no account. Your photos are never uploaded.',
       sections: [
-        { h: 'How it works', p: ['An open segmentation model runs inside your browser. It finds the subject, builds a transparency mask and applies it to your original pixels. You download a PNG at the original size, up to 24 megapixels.', 'After the first visit the model is cached, so the next photo starts without downloading it again.'] },
+        { h: 'How it works', p: ['An open segmentation model runs inside your browser. It finds the subject, builds a transparency mask and applies it to your original pixels. You download a PNG at the original size, up to 24 megapixels (16 on iPhone and iPad).', 'After the first visit the model is cached, so the next photo starts without downloading it again.'] },
         { h: 'What it handles well, and what it does not', list: ['Good in our tests: portraits, pets, shoes, furniture, cars.', 'Weak in our tests: grainy old photographs.', 'Expect errors with glass, very fine hair against a busy background, and crowded scenes.', 'This was a small test of 10 openly licensed images. Check your result before using it.'] },
         { h: 'Check the privacy claim yourself', p: ['Open your browser developer tools, watch the Network tab and remove a background. You will see the model and runtime arrive. You will not see your image leave. The model is served by Hugging Face and the runtime by jsDelivr, so those services see your IP address.'] },
       ],
@@ -54,7 +54,7 @@ export const t = {
     },
     product: {
       slug: 'white-background-product-photo', title: 'White Background for Product Photos: Free and Bulk', h1: 'Product photos on white',
-      desc: 'Cut out products and place them on pure white. Process many photos at once, free, with no upload and no watermark.',
+      desc: 'Cut out products and place them on pure white. Process a whole batch, free, with no upload and no watermark.',
       lead: 'Drop a batch and download each on pure white.',
       sections: [
         { h: 'Better source photos', list: ['Use soft light from two sides.', 'Leave a clear gap between the product and the backdrop.', 'Pick a backdrop colour unlike the product.', 'Fill most of the frame.'] },
@@ -84,7 +84,7 @@ export const t = {
       note: 'Tus imágenes no salen de este dispositivo. La primera foto descarga el modelo y el motor, unos 60 MB.',
       downloading: 'Descargando el modelo', working: 'Quitando el fondo', done: 'Listo', download: 'Descargar', original: 'Ver original',
       cutout: 'Ver recorte', remove: 'Quitar', all: 'Descargar todo', failed: 'No se pudo procesar esta imagen.',
-      unsupported: 'Tu navegador no puede leer este tipo de archivo.', tooBig: 'Imagen reducida a 24 megapíxeles para que quepa en memoria.',
+      unsupported: 'Tu navegador no puede leer este tipo de archivo.', tooBig: 'Imagen reducida para que quepa en memoria.',
       theme: 'Tema', auto: 'Auto', light: 'Claro', dark: 'Oscuro', language: 'Idioma', noscript: 'La herramienta necesita JavaScript. El resto de la página funciona sin él.',
       questions: 'Preguntas', skill: 'Úsalo desde tu agente de programación', source: 'Código fuente', before: 'Antes', after: 'Después',
       demoAlt: 'Mujer con pelo rizado', credit: 'Foto de ejemplo: CC0, vía Openverse.',
@@ -92,10 +92,10 @@ export const t = {
     },
     home: {
       slug: '', title: 'Quitar fondo a imágenes gratis, sin subir fotos', h1: 'Quita fondos en tu dispositivo',
-      desc: 'Quita el fondo de tus imágenes gratis en el navegador. Resolución original, sin marca de agua ni registro. Tus fotos no se suben. Código abierto.',
-      lead: 'Gratis, en resolución original y sin cuenta. Tus fotos no se suben.',
+      desc: 'Quita el fondo de tus imágenes gratis en el navegador. Hasta 24 MP, sin marca de agua ni registro. Tus fotos no se suben. Código abierto.',
+      lead: 'Gratis, sin marca de agua y sin cuenta. Tus fotos no se suben.',
       sections: [
-        { h: 'Cómo funciona', p: ['Un modelo de segmentación abierto se ejecuta dentro de tu navegador. Encuentra el sujeto, crea una máscara de transparencia y la aplica a tus píxeles originales. Descargas un PNG del tamaño original, hasta 24 megapíxeles.', 'Tras la primera visita el modelo queda en caché y no se vuelve a descargar.'] },
+        { h: 'Cómo funciona', p: ['Un modelo de segmentación abierto se ejecuta dentro de tu navegador. Encuentra el sujeto, crea una máscara de transparencia y la aplica a tus píxeles originales. Descargas un PNG del tamaño original, hasta 24 megapíxeles (16 en iPhone y iPad).', 'Tras la primera visita el modelo queda en caché y no se vuelve a descargar.'] },
         { h: 'Qué hace bien y qué no', list: ['Bien en nuestras pruebas: retratos, mascotas, calzado, muebles y coches.', 'Flojo en nuestras pruebas: fotos antiguas con grano.', 'Puede fallar con vidrio, pelo muy fino sobre fondos recargados y escenas con mucha gente.', 'Fue una prueba pequeña, con 10 imágenes de licencia abierta. Revisa el resultado antes de usarlo.'] },
         { h: 'Comprueba la privacidad', p: ['Abre las herramientas de desarrollo del navegador, mira la pestaña Red y quita un fondo. Verás llegar el modelo y el motor, pero no verás salir tu imagen. Hugging Face sirve el modelo y jsDelivr el motor, así que esos servicios ven tu dirección IP.'] },
       ],
@@ -123,7 +123,7 @@ export const t = {
     },
     product: {
       slug: 'fondo-blanco-foto-producto', title: 'Fondo blanco para fotos de producto: gratis y por lotes', h1: 'Productos sobre fondo blanco',
-      desc: 'Recorta productos y ponlos sobre blanco puro. Procesa varias fotos a la vez, gratis, sin subirlas y sin marca de agua.',
+      desc: 'Recorta productos y ponlos sobre blanco puro. Procesa un lote entero, gratis, sin subirlas y sin marca de agua.',
       lead: 'Suelta un lote y descarga cada foto sobre blanco puro.',
       sections: [
         { h: 'Mejores fotos de partida', list: ['Usa luz suave desde dos lados.', 'Separa el producto del fondo.', 'Elige un fondo de color distinto al producto.', 'Llena la mayor parte del encuadre.'] },
@@ -153,7 +153,7 @@ export const t = {
       note: 'Vos images restent sur cet appareil. La première photo télécharge le modèle et le moteur, environ 60 Mo.',
       downloading: 'Téléchargement du modèle', working: 'Suppression du fond', done: 'Terminé', download: 'Télécharger', original: 'Voir l’original',
       cutout: 'Voir le détourage', remove: 'Retirer', all: 'Tout télécharger', failed: 'Impossible de traiter cette image.',
-      unsupported: 'Votre navigateur ne sait pas lire ce type de fichier.', tooBig: 'Image réduite à 24 mégapixels pour tenir en mémoire.',
+      unsupported: 'Votre navigateur ne sait pas lire ce type de fichier.', tooBig: 'Image réduite pour tenir en mémoire.',
       theme: 'Thème', auto: 'Auto', light: 'Clair', dark: 'Sombre', language: 'Langue', noscript: 'L’outil nécessite JavaScript. Le reste de la page fonctionne sans.',
       questions: 'Questions', skill: 'Depuis votre agent de code', source: 'Code source', before: 'Avant', after: 'Après',
       demoAlt: 'Femme aux cheveux bouclés', credit: 'Photo d’exemple : CC0, via Openverse.',
@@ -161,10 +161,10 @@ export const t = {
     },
     home: {
       slug: '', title: 'Enlever le fond d’une image : gratuit, sans envoi', h1: 'Détourez sur votre appareil',
-      desc: 'Enlevez le fond d’une image gratuitement dans votre navigateur. Pleine résolution, sans filigrane ni compte. Vos photos ne sont pas envoyées. Open source.',
-      lead: 'Gratuit, en pleine résolution, sans compte. Vos photos ne sont pas envoyées.',
+      desc: 'Enlevez le fond d’une image gratuitement dans votre navigateur. Jusqu’à 24 Mpx, sans filigrane ni compte. Vos photos ne sont pas envoyées. Open source.',
+      lead: 'Gratuit, sans filigrane ni compte. Vos photos ne sont pas envoyées.',
       sections: [
-        { h: 'Comment ça marche', p: ['Un modèle de segmentation ouvert s’exécute dans votre navigateur. Il repère le sujet, crée un masque de transparence et l’applique à vos pixels d’origine. Vous téléchargez un PNG à la taille d’origine, jusqu’à 24 mégapixels.', 'Après la première visite, le modèle reste en cache et n’est pas retéléchargé.'] },
+        { h: 'Comment ça marche', p: ['Un modèle de segmentation ouvert s’exécute dans votre navigateur. Il repère le sujet, crée un masque de transparence et l’applique à vos pixels d’origine. Vous téléchargez un PNG à la taille d’origine, jusqu’à 24 mégapixels (16 sur iPhone et iPad).', 'Après la première visite, le modèle reste en cache et n’est pas retéléchargé.'] },
         { h: 'Ce qu’il réussit, et ce qu’il rate', list: ['Bon dans nos essais : portraits, animaux, chaussures, meubles, voitures.', 'Faible dans nos essais : vieilles photos granuleuses.', 'Des erreurs sont probables avec le verre, les cheveux très fins sur fond chargé et les foules.', 'Essai réduit à 10 images sous licence libre. Vérifiez le résultat avant usage.'] },
         { h: 'Vérifiez la confidentialité', p: ['Ouvrez les outils de développement, onglet Réseau, puis détourez une image. Vous verrez arriver le modèle et le moteur, pas partir votre image. Hugging Face sert le modèle et jsDelivr le moteur : ces services voient votre adresse IP.'] },
       ],
@@ -192,7 +192,7 @@ export const t = {
     },
     product: {
       slug: 'fond-blanc-photo-produit', title: 'Fond blanc pour photo produit : gratuit et par lot', h1: 'Produits sur fond blanc',
-      desc: 'Détourez vos produits et posez-les sur blanc pur. Plusieurs photos à la fois, gratuit, sans envoi ni filigrane.',
+      desc: 'Détourez vos produits et posez-les sur blanc pur. Des lots entiers, gratuit, sans envoi ni filigrane.',
       lead: 'Déposez un lot et téléchargez chaque photo sur blanc pur.',
       sections: [
         { h: 'De meilleures photos', list: ['Éclairez en douceur des deux côtés.', 'Éloignez le produit du fond.', 'Choisissez un fond d’une autre couleur que le produit.', 'Remplissez l’essentiel du cadre.'] },
@@ -222,7 +222,7 @@ export const t = {
       note: '图片只在本机处理。处理第一张照片时会下载模型和运行库，约 60 MB。',
       downloading: '正在下载模型', working: '正在去除背景', done: '完成', download: '下载', original: '查看原图',
       cutout: '查看抠图', remove: '移除', all: '全部下载', failed: '无法处理这张图片。',
-      unsupported: '你的浏览器无法读取这种文件。', tooBig: '图片已缩小到 2400 万像素以适应内存。',
+      unsupported: '你的浏览器无法读取这种文件。', tooBig: '图片已缩小以适应内存。',
       theme: '主题', auto: '自动', light: '浅色', dark: '深色', language: '语言', noscript: '工具需要 JavaScript，页面其余内容无需脚本即可阅读。',
       questions: '常见问题', skill: '在编程助手中使用', source: '源代码', before: '处理前', after: '处理后',
       demoAlt: '卷发女子', credit: '示例照片：CC0，来自 Openverse。',
@@ -230,10 +230,10 @@ export const t = {
     },
     home: {
       slug: '', title: '免费在线抠图：图片去背景，无需上传', h1: '在你的设备上抠图',
-      desc: '在浏览器中免费去除图片背景。原始分辨率，无水印，无需注册，照片不会上传。开源项目。',
-      lead: '免费、原始分辨率、无需账号，照片不会上传。',
+      desc: '在浏览器中免费去除图片背景。最高 2400 万像素，无水印，无需注册，照片不会上传。开源项目。',
+      lead: '免费、无水印、无需账号，照片不会上传。',
       sections: [
-        { h: '工作原理', p: ['开源分割模型直接在浏览器中运行：识别主体，生成透明蒙版，并应用到原始像素上。下载的 PNG 保持原始尺寸，最高 2400 万像素。', '首次访问后模型会被缓存，之后无需重新下载。'] },
+        { h: '工作原理', p: ['开源分割模型直接在浏览器中运行：识别主体，生成透明蒙版，并应用到原始像素上。下载的 PNG 保持原始尺寸，最高 2400 万像素（iPhone 和 iPad 上为 1600 万）。', '首次访问后模型会被缓存，之后无需重新下载。'] },
         { h: '擅长与不擅长', list: ['测试中表现好：人像、宠物、鞋子、家具、汽车。', '测试中表现差：颗粒感重的老照片。', '玻璃、复杂背景上的细发丝、人群场景可能出错。', '测试只用了 10 张开放许可图片，使用前请检查结果。'] },
         { h: '自行验证隐私', p: ['打开浏览器开发者工具的“网络”面板，再去除一次背景。你会看到模型和运行库下载进来，但看不到图片传出去。模型由 Hugging Face 提供，运行库由 jsDelivr 提供，因此这两个服务能看到你的 IP 地址。部分网络可能无法访问它们。'] },
       ],

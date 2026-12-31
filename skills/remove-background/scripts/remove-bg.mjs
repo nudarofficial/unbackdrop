@@ -5,14 +5,14 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from '
 import { homedir } from 'node:os';
 import path from 'node:path';
 import { parseArgs } from 'node:util';
-import { MODELS, SIZE, applyMask, inkCutout, toMask, toTensor } from './core.mjs';
+import { MODELS, SIZE, applyMask, cleanEdges, inkCutout, toMask, toTensor } from './core.mjs';
 
 const HELP = `Usage: node remove-bg.mjs <image...> [options]
   --mode photo|ink   photo (default) uses an AI model; ink is for signatures and line art
   --hd               slower, larger model (BiRefNet-lite, 224 MB, needs several GB of free memory)
   --bg <color>       fill the background, e.g. white or "#f4f4f4" (default: transparent)
   --out <path>       output file (one input) or folder (several)
-  --format png|webp  default png
+  --format png|webp  default: the extension of --out, else png
   --sensitivity 0-1  ink mode only, default 0.5
   --force            overwrite existing output files`;
 
@@ -24,7 +24,7 @@ try {
     allowPositionals: true,
     options: {
       mode: { type: 'string', default: 'photo' }, hd: { type: 'boolean' }, bg: { type: 'string' },
-      out: { type: 'string' }, format: { type: 'string', default: 'png' },
+      out: { type: 'string' }, format: { type: 'string' },
       sensitivity: { type: 'string', default: '0.5' }, force: { type: 'boolean' }, help: { type: 'boolean' },
     },
   });
@@ -33,7 +33,15 @@ const { values: opt, positionals: inputs } = args;
 if (opt.help) { console.log(HELP); process.exit(0); }
 if (!inputs.length) fail(HELP, 2);
 if (!['photo', 'ink'].includes(opt.mode)) fail(`Unknown --mode "${opt.mode}"`, 2);
-if (!['png', 'webp'].includes(opt.format)) fail(`Unknown --format "${opt.format}"`, 2);
+if (opt.format && !['png', 'webp'].includes(opt.format)) fail(`Unknown --format "${opt.format}"`, 2);
+// An --out that names a file must match the bytes written to it.
+const extension = path.extname(opt.out || '').slice(1).toLowerCase();
+if (inputs.length === 1 && extension) {
+  if (!['png', 'webp'].includes(extension)) fail(`--out must end in .png or .webp, not .${extension}`, 2);
+  if (opt.format && opt.format !== extension) fail(`--format ${opt.format} does not match --out .${extension}`, 2);
+  opt.format = extension;
+}
+opt.format ??= 'png';
 const sensitivity = Number(opt.sensitivity);
 if (!(sensitivity >= 0 && sensitivity <= 1)) fail('--sensitivity must be between 0 and 1', 2);
 
@@ -41,7 +49,7 @@ async function load(name) {
   try { return (await import(name)).default; }
   catch (error) {
     if (error.code !== 'ERR_MODULE_NOT_FOUND') throw error;
-    fail(`Missing dependency "${name}". Run once:\n  npm ci --prefix "${import.meta.dirname}"`, 3);
+    fail(`Missing dependency "${name}". Run once:\n  npm ci --prefix "${import.meta.dirname}" --onnxruntime-node-install=skip`, 3);
   }
 }
 
@@ -108,7 +116,7 @@ for (const input of inputs) {
     const started = Date.now();
     const image = await decode(input);
     if (opt.mode === 'ink') inkCutout(image.data, image.width, image.height, sensitivity);
-    else applyMask(image.data, await segment(image));
+    else cleanEdges(applyMask(image.data, await segment(image)), image.width, image.height);
     let out = sharp(image.data, { raw: { width: image.width, height: image.height, channels: 4 } });
     if (opt.bg) out = out.flatten({ background: opt.bg });
     mkdirSync(path.dirname(target), { recursive: true });

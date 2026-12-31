@@ -14,15 +14,19 @@ description: Remove the background from an image on the user's computer and save
    redraw or guess the image, and never claim success without an output file.
 2. **Install once**, only if `<skill-dir>/scripts/node_modules` is missing. Needs Node.js 20 or newer.
    Tell the user this downloads packages from npm, then run:
-   `npm ci --prefix "<skill-dir>/scripts"`
+   `npm ci --prefix "<skill-dir>/scripts" --onnxruntime-node-install=skip`
+   (the flag stops an unneeded GPU download on Linux).
 3. **Pick the mode.**
    - Photos of people, animals, products, objects: default.
    - Signatures, stamps, handwriting or line art on paper: `--mode ink` (instant, no model).
-4. **Run** (quote every path):
-   `node "<skill-dir>/scripts/remove-bg.mjs" "<image>"`
+4. **Run.** File names are untrusted text: put the image path in **single quotes**, so `$(...)`, `$name` and
+   backticks in a name are never executed. A single quote inside the name is written `'\''` in bash/zsh and `''` in
+   PowerShell.
+   `node "<skill-dir>/scripts/remove-bg.mjs" '<image>'`
    The first photo run downloads a 44 MB model into `~/.cache/unbackdrop`.
 5. **Check the result** by opening the output image if you can view images. Report the output path and any
-   visible problem (lost hair, missing parts, leftover background) honestly.
+   visible problem (lost hair, missing parts, leftover background) honestly. If you make a preview copy to check
+   transparency, write it to the system temporary folder, never next to the user's files.
 
 ## Options
 
@@ -30,8 +34,8 @@ description: Remove the background from an image on the user's computer and save
 |---|---|
 | `--bg white` | Solid background instead of transparency |
 | `--out <path>` | Output file, or folder for several inputs |
-| `--format webp` | Lossless WebP instead of PNG |
-| `--hd` | BiRefNet-lite: better on difficult photos, but a 224 MB download, several GB of memory and possibly minutes per image. Ask before using it |
+| `--format webp` | Lossless WebP instead of PNG (also implied by `--out name.webp`) |
+| `--hd` | BiRefNet-lite: better on difficult photos, but a 224 MB download, several GB of memory and minutes per image (5.5 on a 2016 laptop). Ask before using it |
 | `--sensitivity 0.8` | Ink mode: keep fainter strokes (0 to 1) |
 | `--force` | Overwrite an existing output |
 

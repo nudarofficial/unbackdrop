@@ -1,9 +1,11 @@
-import { SIZE, applyMask, inkCutout } from './core.js';
+import { SIZE, applyMask, cleanEdges, inkCutout } from './core.js';
 
 const $ = (selector) => document.querySelector(selector);
 const text = JSON.parse(document.body.dataset.i18n);
 const results = $('#results');
-const MAX_PIXELS = 24e6;
+// iOS Safari refuses canvases above about 16.7 million pixels.
+const ios = /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const MAX_PIXELS = ios ? 16e6 : 24e6;
 const forced = new URLSearchParams(location.search).get('backend');
 
 $('#lang').addEventListener('change', (e) => location.assign(e.target.value));
@@ -87,7 +89,13 @@ const items = new Set();
 
 // Background choice only changes the export, so finished items are redrawn without running the model again.
 async function render(item) {
-  const blob = await toBlob(item.cutout, background());
+  const colour = background();
+  let blob = item.cutout;
+  if (colour) {
+    const bitmap = await createImageBitmap(item.cutout);
+    blob = await toBlob(bitmap, colour);
+    bitmap.close();
+  }
   URL.revokeObjectURL(item.url);
   item.url = URL.createObjectURL(blob);
   item.image.src = item.showOriginal ? item.originalUrl : item.url;
@@ -106,7 +114,7 @@ async function cut(item) {
     const work = canvas(width, height);
     const context = work.getContext('2d', { willReadFrequently: true });
     context.drawImage(source, 0, 0, width, height);
-    source.close();
+    source.close?.();
     item.originalUrl ??= URL.createObjectURL(await toBlob(work, ''));
     item.image.src = item.originalUrl;
     const data = context.getImageData(0, 0, width, height);
@@ -117,9 +125,12 @@ async function cut(item) {
         item.status.textContent = message.working ? text.working : `${text.downloading} ${Math.round(message.progress * 100)}%`;
       });
       applyMask(data.data, mask);
+      cleanEdges(data.data, width, height);
     }
     context.putImageData(data, 0, 0);
-    item.cutout = work;
+    // Keep compressed files, not canvases, so a large batch does not exhaust memory.
+    item.cutout = await toBlob(work, '');
+    work.width = work.height = 0;
     item.showOriginal = false;
     item.toggle.textContent = text.original;
     await render(item);

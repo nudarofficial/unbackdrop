@@ -11,4 +11,9 @@ None of these are copied into this repository; they are installed or downloaded 
 | heic-decode | ISC (uses libheif-js, LGPL-3.0) | skill, HEIC input |
 | heic-to (libheif) | LGPL-3.0 | website, HEIC input |
 
-The demo photo in `web/static/` is CC0, found through Openverse.
+Smaller packages installed with the skill are MIT, ISC, BSD-3-Clause or Apache-2.0 (see
+`skills/remove-background/scripts/package-lock.json`). On Windows the ONNX Runtime package also carries Microsoft's
+DirectML and DXC libraries under their own terms.
+
+The demo photo in `web/static/` is "Summer Girl", CC0:
+<https://www.flickr.com/photos/140330936@N02/40807877071> (found through Openverse).

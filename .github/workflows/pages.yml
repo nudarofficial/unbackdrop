@@ -23,8 +23,8 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      - run: npm ci --prefix skills/remove-background/scripts
-      - run: node --test test/core.test.mjs test/site.test.mjs
+      - run: npm ci --prefix skills/remove-background/scripts --onnxruntime-node-install=skip
+      - run: node --test test/core.test.mjs test/cli.test.mjs test/site.test.mjs
       - run: node web/build.mjs
       - uses: actions/upload-pages-artifact@v5
         with:

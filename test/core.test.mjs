@@ -5,7 +5,7 @@ import { mkdtempSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
-import { SIZE, MODELS, toTensor, toMask, applyMask, inkCutout } from '../skills/remove-background/scripts/core.mjs';
+import { SIZE, MODELS, toTensor, toMask, applyMask, cleanEdges, inkCutout } from '../skills/remove-background/scripts/core.mjs';
 
 const scripts = path.resolve(import.meta.dirname, '../skills/remove-background/scripts');
 const sharp = createRequire(path.join(scripts, 'x.js'))('sharp');
@@ -77,4 +77,19 @@ test('cli: bad input fails loudly', () => {
   assert.equal(cli('nope.png', '--mode', 'ink').status, 1);
   assert.equal(cli('a.png', '--mode', 'magic').status, 2);
   assert.equal(cli().status, 2);
+});
+
+test('edge cleanup removes the old background colour from soft edges', () => {
+  // Red subject on green, with a half-transparent mixed column between them.
+  const w = 64, h = 64, data = new Uint8ClampedArray(w * h * 4);
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const a = x < 30 ? 255 : x > 33 ? 0 : 128;
+    data.set([a === 255 ? 200 : a === 0 ? 0 : 100, a === 255 ? 0 : a === 0 ? 200 : 100, 0, a], (y * w + x) * 4);
+  }
+  const solid = data.slice((32 * w + 10) * 4, (32 * w + 10) * 4 + 4);
+  cleanEdges(data, w, h);
+  const [r, g, , a] = data.slice((32 * w + 31) * 4, (32 * w + 31) * 4 + 4);
+  assert.ok(r > 180 && g < 30, `edge is ${r},${g}`);
+  assert.equal(a, 128);
+  assert.deepEqual(data.slice((32 * w + 10) * 4, (32 * w + 10) * 4 + 4), solid);
 });
