@@ -51,13 +51,30 @@ Run with `--help` for all options.
 `ormbg` (Apache-2.0, 44 MB) by default; `BiRefNet-lite` (MIT, 224 MB) with `--hd` in the skill.
 Downloads are pinned to a revision and verified by SHA-256.
 
+## Browsers
+
+Tested on Windows 11, on a 2016 laptop (i7-6600U). Times are for one 720×480 photo once the model is loaded.
+
+| Browser | Result | Time per photo |
+|---|---|---|
+| Google Chrome | Full test suite passes | about 11 s (8 s with cross-origin isolation) |
+| WebKit (Playwright build 26.0) | Photo and signature pass | about 26 to 34 s |
+| Firefox (Playwright build 142) | Photo and signature pass | about 230 s (165 s isolated). Real Firefox not yet measured |
+| Safari, iPhone, Android, Edge | Not tested | |
+
 ## Limits
 
-- Tested on only 10 openly licensed images. Good on portraits, pets and products; weak on grainy old photos.
-- Single-threaded in the browser on hosts without cross-origin isolation headers. On a 2016 laptop (i7-6600U) a photo takes about 20 s.
-- `--hd` gives better edges but is slow without a strong machine: 5.5 minutes for one photo on the same laptop.
-- WebGPU is experimental and off by default (`?backend=webgpu`); it has not been verified on real hardware.
+- Image quality was judged by eye on 10 openly licensed images. Good on portraits, pets and products; weak on grainy old photos.
+- Images above 24 megapixels (16 on iPhone and iPad) are scaled down.
+- `--hd` gives better edges but took 5.5 minutes for one photo on the test laptop.
+- WebGPU is off by default (`?backend=webgpu`). Its fallback to WebAssembly is tested; GPU inference itself has never run, because the test machine's GPU lacks a required feature.
+- Large images can freeze the page for about a second while they are copied.
 - Translations have not been reviewed by native speakers.
+
+## Security
+
+- Images are never uploaded. The website downloads code from jsDelivr and models from Hugging Face.
+- Model files are pinned to a revision and checked by SHA-256. The runtime scripts from jsDelivr are pinned by version but not hash-checked.
 
 ## Develop
 
@@ -68,8 +85,13 @@ npm ci --ignore-scripts
 cd ../../..
 npm run build && npm test
 npm run test:e2e   # needs Google Chrome; downloads the model
+node --test test/backends.mjs   # WebGPU fallback, caching, checksums
+node test/browsers.mjs          # Firefox and WebKit
 npm run serve      # http://localhost:4173
 ```
+
+Firefox and WebKit test builds hang while unpacking under Node 26. Install them with Node 22:
+`npx -y node@22 node_modules/playwright-core/cli.js install firefox webkit`
 
 [Research and strategy](docs/STRATEGY.md) · [Search setup and monitoring](docs/MONITORING.md) · [Third-party licences](THIRD-PARTY.md)
 
