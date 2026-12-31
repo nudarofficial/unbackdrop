@@ -49,7 +49,7 @@ async function load(name) {
   try { return (await import(name)).default; }
   catch (error) {
     if (error.code !== 'ERR_MODULE_NOT_FOUND') throw error;
-    fail(`Missing dependency "${name}". Run once:\n  npm ci --prefix "${import.meta.dirname}" --onnxruntime-node-install=skip`, 3);
+    fail(`Missing dependency "${name}". Run once inside ${import.meta.dirname}:\n  npm ci --ignore-scripts`, 3);
   }
 }
 

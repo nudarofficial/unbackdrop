@@ -12,10 +12,11 @@ description: Remove the background from an image on the user's computer and save
 1. **Get the file path.** You need a real path on disk. If the user attached or pasted an image and you were
    not given its path, ask them for the path (or to drag the file into the terminal). Never recreate,
    redraw or guess the image, and never claim success without an output file.
-2. **Install once**, only if `<skill-dir>/scripts/node_modules` is missing. Needs Node.js 20 or newer.
-   Tell the user this downloads packages from npm, then run:
-   `npm ci --prefix "<skill-dir>/scripts" --onnxruntime-node-install=skip`
-   (the flag stops an unneeded GPU download on Linux).
+2. **Install once**, only if `<skill-dir>/scripts/node_modules` is missing. Needs Node.js 20.11 or newer.
+   Tell the user this downloads packages from npm. Then, **from inside** `<skill-dir>/scripts` (change
+   directory first; `npm ci --prefix` fails with some Windows paths), run:
+   `npm ci --ignore-scripts`
+   No package here needs an install script, and skipping them avoids a large unused GPU download on Linux.
 3. **Pick the mode.**
    - Photos of people, animals, products, objects: default.
    - Signatures, stamps, handwriting or line art on paper: `--mode ink` (instant, no model).

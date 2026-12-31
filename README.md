@@ -9,7 +9,7 @@ No uploads, no account, no API key, no watermark.
 
 ## Agent skill: `/remove-background`
 
-Needs Node.js 20 or newer.
+Needs Node.js 20.11 or newer.
 
 ```sh
 npx skills add nudarofficial/unbackdrop
@@ -30,7 +30,9 @@ Attach an image **as a file path** (drag it into the terminal). A pasted image t
 Without an agent:
 
 ```sh
-npm ci --prefix skills/remove-background/scripts --onnxruntime-node-install=skip
+cd skills/remove-background/scripts
+npm ci --ignore-scripts
+cd ../../..
 node skills/remove-background/scripts/remove-bg.mjs photo.jpg
 node skills/remove-background/scripts/remove-bg.mjs signature.jpg --mode ink
 ```
@@ -61,7 +63,9 @@ Downloads are pinned to a revision and verified by SHA-256.
 
 ```sh
 npm ci
-npm ci --prefix skills/remove-background/scripts --onnxruntime-node-install=skip
+cd skills/remove-background/scripts
+npm ci --ignore-scripts
+cd ../../..
 npm run build && npm test
 npm run test:e2e   # needs Google Chrome; downloads the model
 npm run serve      # http://localhost:4173

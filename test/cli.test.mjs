@@ -1,4 +1,4 @@
-// Skill command line behaviour that needs no model. Needs: npm ci --prefix skills/remove-background/scripts
+// Skill command line behaviour that needs no model. Needs the skill dependencies (npm ci --ignore-scripts in skills/remove-background/scripts).
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
