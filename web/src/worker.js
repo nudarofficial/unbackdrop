@@ -1,5 +1,5 @@
-// Segmentation runs here so the page stays responsive. Image data never leaves the browser.
-import { MODELS, SIZE, toMask, toTensor } from './core.js';
+// Segmentation and full-size pixel work run here so the page stays responsive. Image data never leaves the browser.
+import { MODELS, SIZE, applyMask, cleanEdges, inkCutout, toMask, toTensor } from './core.js';
 
 const ORT = 'https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/';
 let ready;
@@ -53,7 +53,18 @@ async function run(state, pixels) {
   return toMask(output[state.session.outputNames.at(-1)].data, state.model);
 }
 
-onmessage = async ({ data: { id, pixels, backend } }) => {
+onmessage = async ({ data: { id, pixels, backend, finish } }) => {
+  if (finish) {
+    const { width, height, mask, sensitivity } = finish;
+    try {
+      if (mask) cleanEdges(applyMask(pixels, mask), width, height);
+      else inkCutout(pixels, width, height, sensitivity);
+      postMessage({ id, result: pixels }, [pixels.buffer]);
+    } catch (error) {
+      postMessage({ id, error: String(error?.message || error) });
+    }
+    return;
+  }
   const progress = (value) => postMessage({ id, progress: value });
   try {
     ready ??= start(backend, progress);

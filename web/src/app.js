@@ -1,4 +1,4 @@
-import { SIZE, applyMask, cleanEdges, inkCutout } from './core.js';
+import { SIZE } from './core.js';
 
 const $ = (selector) => document.querySelector(selector);
 const text = JSON.parse(document.body.dataset.i18n);
@@ -21,7 +21,7 @@ let worker;
 let nextId = 0;
 const waiting = new Map();
 
-function segment(pixels, onStatus) {
+function ask(message, transfer, onStatus) {
   if (!worker) {
     worker = new Worker(new URL('./worker.js', import.meta.url), { type: 'module' });
     worker.onmessage = ({ data }) => waiting.get(data.id)?.(data);
@@ -34,12 +34,15 @@ function segment(pixels, onStatus) {
   }
   const id = ++nextId;
   return new Promise((resolve, reject) => {
-    waiting.set(id, (message) => {
-      if (message.error) { waiting.delete(id); reject(new Error(message.error)); }
-      else if (message.mask) { waiting.delete(id); document.body.dataset.backend = message.backend; resolve(message.mask); }
-      else onStatus(message);
+    waiting.set(id, (reply) => {
+      if (reply.error) { waiting.delete(id); reject(new Error(reply.error)); }
+      else if (reply.mask || reply.result) {
+        waiting.delete(id);
+        if (reply.backend) document.body.dataset.backend = reply.backend;
+        resolve(reply.mask || reply.result);
+      } else onStatus(reply);
     });
-    worker.postMessage({ id, pixels, backend: forced }, [pixels.buffer]);
+    worker.postMessage({ id, ...message }, transfer);
   });
 }
 
@@ -59,7 +62,8 @@ function modelMask(source, width, height, onStatus) {
   const small = canvas(SIZE, SIZE).getContext('2d', { willReadFrequently: true });
   small.imageSmoothingQuality = 'high';
   small.drawImage(source, 0, 0, SIZE, SIZE);
-  return segment(small.getImageData(0, 0, SIZE, SIZE).data, onStatus).then((mask) => {
+  const input = small.getImageData(0, 0, SIZE, SIZE).data;
+  return ask({ pixels: input, backend: forced }, [input.buffer], onStatus).then((mask) => {
     const pixels = new ImageData(SIZE, SIZE);
     for (let i = 0; i < mask.length; i++) pixels.data[i * 4 + 3] = mask[i];
     const tiny = canvas(SIZE, SIZE);
@@ -117,17 +121,16 @@ async function cut(item) {
     source.close?.();
     item.originalUrl ??= URL.createObjectURL(await toBlob(work, ''));
     item.image.src = item.originalUrl;
-    const data = context.getImageData(0, 0, width, height);
-    if (selected('mode') === 'ink') {
-      inkCutout(data.data, width, height, Number($('#strength').value));
-    } else {
-      const mask = await modelMask(work, width, height, (message) => {
+    const finish = { width, height, sensitivity: Number($('#strength').value) };
+    if (selected('mode') !== 'ink') {
+      finish.mask = await modelMask(work, width, height, (message) => {
         item.status.textContent = message.working ? text.working : `${text.downloading} ${Math.round(message.progress * 100)}%`;
       });
-      applyMask(data.data, mask);
-      cleanEdges(data.data, width, height);
     }
-    context.putImageData(data, 0, 0);
+    const pixels = context.getImageData(0, 0, width, height).data;
+    const transfer = [pixels.buffer, ...(finish.mask ? [finish.mask.buffer] : [])];
+    const result = await ask({ pixels, finish }, transfer);
+    context.putImageData(new ImageData(result, width, height), 0, 0);
     // Keep compressed files, not canvases, so a large batch does not exhaust memory.
     item.cutout = await toBlob(work, '');
     work.width = work.height = 0;
