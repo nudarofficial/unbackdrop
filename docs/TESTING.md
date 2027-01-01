@@ -1,13 +1,14 @@
 # What was tested, and what was not
 
-Tests ran on 31 December 2026 and 1 January 2027 on one Windows 11 laptop (Intel i7-6600U, 8 GB, 2016).
-Timings are lab measurements on that machine, not promises.
+Tests ran on 31 December 2026 and 1 January 2027. Browser, speed and quality results come from one Windows 11
+laptop (Intel i7-6600U, 8 GB, 2016). Timings are lab measurements on that machine, not promises.
 
 ## Automated tests
 
 | Suite | Covers |
 |---|---|
 | `npm test` | Image maths, command line behaviour, checksum rejection, SEO checks on a fresh build |
+| GitHub Actions | The `npm test` suite (21 tests) and one photo cutout on Ubuntu, macOS and Windows with Node 24, and on Ubuntu with Node 20.11. The photo step shows the command ran and wrote a file; it does not check transparency or quality |
 | `test/e2e.mjs` (Chrome) | Upload to download, transparency, no uploads, bulk (10 x 12 MP, signature mode), keyboard use, 20 pages in both themes at 1280 and 360 px with axe |
 | `test/backends.mjs` (Chrome) | WebAssembly by default, five WebGPU failure cases falling back, caching, corrupted model rejected |
 | `test/browsers.mjs` | Photo and signature flows in Playwright's Firefox and WebKit builds |

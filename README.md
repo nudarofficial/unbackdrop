@@ -20,8 +20,8 @@ Or copy `skills/remove-background` into your agent's skills folder.
 | Agent | Folder | How to call it | Status |
 |---|---|---|---|
 | Claude Code | `~/.claude/skills/` | `/remove-background photo.jpg` | **Run end to end** (Claude Code 2.1.358, Windows 11, January 2027) |
-| OpenAI Codex | `~/.agents/skills/` | `$remove-background` | **Installer placed the files; the agent was never run** |
-| Cursor | `~/.cursor/skills/` | `/remove-background` | **Installer placed the files; the agent was never run** |
+| OpenAI Codex | `~/.agents/skills/` | `$remove-background` | **Never run.** A project install from a local clone put the files in `.agents/skills/` |
+| Cursor | `~/.cursor/skills/` | `/remove-background` | **Never run.** A project install from a local clone put the files in `.agents/skills/` |
 | Antigravity CLI | `.agents/skills/` | `/remove-background` | **Documented only, untested** |
 | Gemini CLI | `~/.gemini/skills/` plus [this command](integrations/gemini/remove-background.toml) in `~/.gemini/commands/` | `/remove-background` | **Documented only, untested**; Google is replacing it with Antigravity |
 
