@@ -57,14 +57,15 @@ Tested on Windows 11, on a 2016 laptop (i7-6600U). Times are for one 720×480 ph
 
 | Browser | Result | Time per photo |
 |---|---|---|
-| Google Chrome | Full test suite passes | about 11 s (8 s with cross-origin isolation) |
+| Google Chrome | Full test suite passes | about 11 to 22 s (8 to 15 s with cross-origin isolation) |
+| Microsoft Edge 159 | Photo and signature pass | about 11 s |
 | WebKit (Playwright build 26.0) | Photo and signature pass | about 26 to 34 s |
 | Firefox (Playwright build 142) | Photo and signature pass | about 230 s (165 s isolated). Real Firefox not yet measured |
-| Safari, iPhone, Android, Edge | Not tested | |
+| Safari, iPhone, Android | Not tested | |
 
 ## Limits
 
-- Image quality was judged by eye on 10 openly licensed images. Good on portraits, pets and products; weak on grainy old photos.
+- Image quality was judged by eye on 10 openly licensed images. Mostly good on portraits, pets and products; weak on grainy old photos. On the demo portrait the default model cuts off hair behind the raised arm (`--hd` keeps it) and leaves a faint smudge by one shoulder.
 - Images above 24 megapixels (16 on iPhone and iPad) are scaled down.
 - `--hd` gives better edges but took 5.5 minutes for one photo on the test laptop.
 - WebGPU is off by default (`?backend=webgpu`). Its fallback to WebAssembly is tested; GPU inference itself has never run, because the test machine's GPU lacks a required feature.
