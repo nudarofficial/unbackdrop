@@ -3,6 +3,9 @@
 Remove image backgrounds **on your own device**, in the browser or from your coding agent.
 No uploads, no account, no API key, no watermark.
 
+> **Commercial use is not cleared.** The code is MIT licensed, but both models list training data with
+> non-commercial terms. Do not treat this project as cleared for commercial work. See [THIRD-PARTY.md](THIRD-PARTY.md).
+
 **Website:** not deployed yet. Run it locally (see [Develop](#develop)). English, Español, Français, 简体中文.
 
 ![Before and after](web/static/og.png)
@@ -72,7 +75,7 @@ Details and method: [docs/TESTING.md](docs/TESTING.md).
 - `--hd` took 5.5 minutes for one photo on the test laptop.
 - WebGPU is off by default; GPU inference has never been run.
 - Translations have not been reviewed by native speakers.
-- Model training data includes sets with non-commercial terms. See [THIRD-PARTY.md](THIRD-PARTY.md).
+- Commercial use is unresolved (see the note at the top).
 
 ## Security
 
