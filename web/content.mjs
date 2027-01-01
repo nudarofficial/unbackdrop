@@ -59,6 +59,7 @@ export const t = {
       sections: [
         { h: 'Better source photos', list: ['Use soft light from two sides.', 'Leave a clear gap between the product and the backdrop.', 'Pick a backdrop colour unlike the product.', 'Fill most of the frame.'] },
         { h: 'Marketplace rules', p: ['This page fills the background with pure white (#FFFFFF). Marketplaces also set rules for size, cropping and how much of the frame the product fills. Check your marketplace’s current rules; this tool does not resize or crop.'] },
+        { h: 'Selling products? Read this first', p: ['Using these cutouts to sell something is commercial use, and this tool is not cleared for that yet: the AI model was partly trained on data with non-commercial terms.'] },
       ],
       faq: [['How many photos can I add?', 'There is no set limit. They are processed one at a time, so speed depends on your computer.']],
     },
@@ -128,6 +129,7 @@ export const t = {
       sections: [
         { h: 'Mejores fotos de partida', list: ['Usa luz suave desde dos lados.', 'Separa el producto del fondo.', 'Elige un fondo de color distinto al producto.', 'Llena la mayor parte del encuadre.'] },
         { h: 'Normas de los marketplaces', p: ['Esta página rellena el fondo con blanco puro (#FFFFFF). Los marketplaces también exigen tamaño, recorte y proporción. Consulta las normas vigentes: esta herramienta no redimensiona ni recorta.'] },
+        { h: '¿Vendes productos? Lee esto antes', p: ['Usar estos recortes para vender es uso comercial, y esta herramienta aún no está autorizada para ello: el modelo de IA se entrenó en parte con datos de uso no comercial.'] },
       ],
       faq: [['¿Cuántas fotos puedo añadir?', 'No hay un límite fijo. Se procesan una a una, así que la velocidad depende de tu equipo.']],
     },
@@ -197,6 +199,7 @@ export const t = {
       sections: [
         { h: 'De meilleures photos', list: ['Éclairez en douceur des deux côtés.', 'Éloignez le produit du fond.', 'Choisissez un fond d’une autre couleur que le produit.', 'Remplissez l’essentiel du cadre.'] },
         { h: 'Règles des places de marché', p: ['Cette page remplit le fond en blanc pur (#FFFFFF). Les places de marché imposent aussi la taille et le cadrage. Consultez leurs règles actuelles : l’outil ne redimensionne pas et ne recadre pas.'] },
+        { h: 'Vous vendez des produits ? À lire d’abord', p: ['Utiliser ces détourages pour vendre est un usage commercial, et cet outil n’est pas encore autorisé pour cela : le modèle d’IA a été entraîné en partie sur des données à usage non commercial.'] },
       ],
       faq: [['Combien de photos puis-je ajouter ?', 'Pas de limite fixe. Elles sont traitées une par une ; la vitesse dépend de votre machine.']],
     },
@@ -266,6 +269,7 @@ export const t = {
       sections: [
         { h: '拍出更好的原图', list: ['从两侧打柔光。', '让商品与背景拉开距离。', '背景颜色要与商品不同。', '让商品占满大部分画面。'] },
         { h: '平台规则', p: ['本页用纯白（#FFFFFF）填充背景。电商平台对尺寸、裁剪和占比另有要求，请查阅现行规则。本工具不缩放、不裁剪。'] },
+        { h: '用于销售商品？请先阅读', p: ['用抠出的图片销售商品属于商业用途，本工具目前尚未获得此类使用的明确授权：AI 模型部分使用了带非商用条款的数据训练。'] },
       ],
       faq: [['最多能添加多少张？', '没有固定上限。图片逐张处理，速度取决于你的电脑。']],
     },
