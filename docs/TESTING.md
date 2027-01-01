@@ -18,7 +18,8 @@ One 720 x 480 photo, model already loaded, WebAssembly, no cross-origin isolatio
 
 | Browser | Seconds per photo | How measured |
 |---|---|---|
-| Chrome 159 | 11-22 | Automated runs |
+| Chrome 159 | 11-23 | Automated runs |
+| WebKit, Playwright build 26.0 (not Safari) | 26-34 | Automated runs |
 | Chrome 159 | 26-39 | Two later rounds on battery with other programs busy |
 | Firefox 162 (release build, no automation) | 36-63 | Same two later rounds; compare with the row above |
 | Firefox 162, cross-origin isolated | 25-33 | One round |

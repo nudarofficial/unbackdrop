@@ -58,6 +58,7 @@ Downloads are pinned to a revision and verified by SHA-256.
 | Chrome 159 | Full test suite | 11 to 39 |
 | Firefox 162 | Timing run with the release build | 36 to 63 (25 to 33 with cross-origin isolation) |
 | Edge 159 | Photo and signature flows | 11 |
+| WebKit (Playwright build 26.0, not Safari) | Photo and signature flows | 26 to 34 |
 | Safari, iPhone, Android | Not tested | |
 
 \* A 720×480 photo, model already loaded, on a 2016 laptop. The spread reflects machine load.
