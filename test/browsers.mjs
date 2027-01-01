@@ -13,7 +13,7 @@ const server = process.argv[3] ? null : spawn(process.execPath, [path.join(root,
 await new Promise((r) => setTimeout(r, 800));
 const signature = await sharp(Buffer.from('<svg width="600" height="240" xmlns="http://www.w3.org/2000/svg"><rect width="600" height="240" fill="#e8e4da"/><path d="M40 160 C120 20 180 220 260 110 S420 60 560 140" fill="none" stroke="#1c2a7a" stroke-width="5"/></svg>')).png().toBuffer();
 const flows = [
-  ['photo', '', path.join(root, 'web/static/demo-before.webp'), 0.25],
+  ['photo', '', path.join(root, 'test/fixtures/portrait.webp'), 0.25],
   ['signature', 'remove-signature-background/', { name: 'sig.png', mimeType: 'image/png', buffer: signature }, 0.9],
 ];
 let failed = 0;

@@ -69,7 +69,7 @@ Details and method: [docs/TESTING.md](docs/TESTING.md).
 
 ## Limits
 
-- The default model can lose parts of a subject. On the demo portrait it cuts off hair behind the raised arm (`--hd` keeps it).
+- The default model can lose parts of a subject. On a test portrait it cuts off hair behind the raised arm (`--hd` keeps it).
 - Quality was judged by eye on 10 openly licensed images; weak on grainy old photos.
 - Images above 24 megapixels (16 on iPhone and iPad) are scaled down.
 - `--hd` took 5.5 minutes for one photo on the test laptop.

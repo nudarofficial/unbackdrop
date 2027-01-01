@@ -13,7 +13,7 @@ const root = path.resolve(import.meta.dirname, '..');
 const sharp = createRequire(path.join(root, 'skills/remove-background/scripts/x.js'))('sharp');
 const BASE = process.env.E2E_URL || 'http://127.0.0.1:4173/';
 const SHOTS = process.env.E2E_SHOTS || path.join(root, 'test/shots');
-const PHOTO = path.join(root, 'web/static/demo-before.webp');
+const PHOTO = path.join(root, 'test/fixtures/portrait.webp');
 const dirOf = (l, p) => [l === 'en' ? '' : l.toLowerCase(), t[l][p].slug].filter(Boolean).map((s) => `${s}/`).join('');
 let server, browser;
 

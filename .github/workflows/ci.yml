@@ -29,7 +29,7 @@ jobs:
         working-directory: skills/remove-background/scripts
       - run: node --test test/core.test.mjs test/cli.test.mjs test/site.test.mjs
       - name: Remove one real photo background (downloads the model)
-        run: node skills/remove-background/scripts/remove-bg.mjs web/static/demo-before.webp --out cutout.png
+        run: node skills/remove-background/scripts/remove-bg.mjs test/fixtures/portrait.webp --out cutout.png
 
   # Off until a repository variable DEPLOY_PAGES is set to "true".
   pages:

@@ -39,7 +39,7 @@ Field Core Web Vitals do not exist until a site has visitors.
 Judged by eye on 10 openly licensed images; there is no ground-truth score.
 
 - Mostly good on portraits, pets and products. Weak on grainy old photographs.
-- On the demo portrait the default model cuts off hair behind the raised arm and leaves a faint smudge
+- On a test portrait (`test/fixtures/portrait.webp`, the demo photo until January 2027) the default model cuts off hair behind the raised arm and leaves a faint smudge
   by one shoulder. `--hd` keeps that hair but took 5.5 minutes per photo.
 - Alternatives screened on that photo: MODNet and U2-Net (human) kept more hair but left background in
   the cutout; IS-Net (general) lost the same hair. None replaced the default.

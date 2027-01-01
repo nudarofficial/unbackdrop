@@ -12,7 +12,7 @@ import { chromium } from 'playwright-core';
 const root = path.resolve(import.meta.dirname, '..');
 const sharp = createRequire(path.join(root, 'skills/remove-background/scripts/x.js'))('sharp');
 const BASE = 'http://127.0.0.1:4175/';
-const PHOTO = path.join(root, 'web/static/demo-before.webp');
+const PHOTO = path.join(root, 'test/fixtures/portrait.webp');
 const CACHE = path.join(homedir(), '.cache/unbackdrop/models');
 const LOCAL = { 'model_quantized.onnx': 'ormbg-int8.onnx' };
 // The 88 MB fp16 model is too large for Playwright to fulfil, so it is copied into dist/ for the duration.

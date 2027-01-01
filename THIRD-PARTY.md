@@ -26,7 +26,10 @@ Smaller packages installed with the skill are MIT, ISC, BSD-3-Clause or Apache-2
 `skills/remove-background/scripts/package-lock.json`). On Windows the ONNX Runtime package also carries Microsoft's
 DirectML and DXC libraries under their own terms.
 
-The demo photo in `web/static/` is "Summer Girl", CC0:
+The demo photo in `web/static/` is "Grosuplje-208686" by Miró Gomsi, CC0:
+<https://commons.wikimedia.org/wiki/File:Grosuplje-208686.jpg>.
+
+The test photo `test/fixtures/portrait.webp` is "Summer Girl", CC0:
 <https://www.flickr.com/photos/140330936@N02/40807877071> (found through Openverse).
 
 ## Hallmark

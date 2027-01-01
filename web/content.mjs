@@ -18,7 +18,7 @@ export const t = {
       unsupported: 'Your browser cannot read this file type.', tooBig: 'Image scaled down to fit in memory.',
       theme: 'Theme', auto: 'Auto', light: 'Light', dark: 'Dark', language: 'Language', noscript: 'The tool needs JavaScript. The rest of this page works without it.',
       questions: 'Questions', skill: 'Use it from your coding agent', source: 'Source code', before: 'Before', after: 'After',
-      demoAlt: 'Woman with curly hair', credit: 'Sample photo: CC0, via Openverse.',
+      demoAlt: 'Yellow pumpkin', credit: 'Sample photo: CC0, via Wikimedia Commons.',
       footer: 'Free and open source under the MIT licence. Model: ormbg, Apache-2.0.',
     },
     home: {
@@ -88,7 +88,7 @@ export const t = {
       unsupported: 'Tu navegador no puede leer este tipo de archivo.', tooBig: 'Imagen reducida para que quepa en memoria.',
       theme: 'Tema', auto: 'Auto', light: 'Claro', dark: 'Oscuro', language: 'Idioma', noscript: 'La herramienta necesita JavaScript. El resto de la página funciona sin él.',
       questions: 'Preguntas', skill: 'Úsalo desde tu agente de programación', source: 'Código fuente', before: 'Antes', after: 'Después',
-      demoAlt: 'Mujer con pelo rizado', credit: 'Foto de ejemplo: CC0, vía Openverse.',
+      demoAlt: 'Calabaza amarilla', credit: 'Foto de ejemplo: CC0, vía Wikimedia Commons.',
       footer: 'Gratis y de código abierto con licencia MIT. Modelo: ormbg, Apache-2.0.',
     },
     home: {
@@ -158,7 +158,7 @@ export const t = {
       unsupported: 'Votre navigateur ne sait pas lire ce type de fichier.', tooBig: 'Image réduite pour tenir en mémoire.',
       theme: 'Thème', auto: 'Auto', light: 'Clair', dark: 'Sombre', language: 'Langue', noscript: 'L’outil nécessite JavaScript. Le reste de la page fonctionne sans.',
       questions: 'Questions', skill: 'Depuis votre agent de code', source: 'Code source', before: 'Avant', after: 'Après',
-      demoAlt: 'Femme aux cheveux bouclés', credit: 'Photo d’exemple : CC0, via Openverse.',
+      demoAlt: 'Citrouille jaune', credit: 'Photo d’exemple : CC0, via Wikimedia Commons.',
       footer: 'Gratuit et open source sous licence MIT. Modèle : ormbg, Apache-2.0.',
     },
     home: {
@@ -228,7 +228,7 @@ export const t = {
       unsupported: '你的浏览器无法读取这种文件。', tooBig: '图片已缩小以适应内存。',
       theme: '主题', auto: '自动', light: '浅色', dark: '深色', language: '语言', noscript: '工具需要 JavaScript，页面其余内容无需脚本即可阅读。',
       questions: '常见问题', skill: '在编程助手中使用', source: '源代码', before: '处理前', after: '处理后',
-      demoAlt: '卷发女子', credit: '示例照片：CC0，来自 Openverse。',
+      demoAlt: '黄色南瓜', credit: '示例照片：CC0，来自 Wikimedia Commons。',
       footer: '基于 MIT 许可证免费开源。模型：ormbg，Apache-2.0。',
     },
     home: {

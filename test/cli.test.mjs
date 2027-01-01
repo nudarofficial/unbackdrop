@@ -11,7 +11,7 @@ const cli = path.join(root, 'skills/remove-background/scripts/remove-bg.mjs');
 const dir = mkdtempSync(path.join(tmpdir(), 'unbackdrop-'));
 // Spaces, quote and shell characters in the name must be treated as plain text.
 const input = path.join(dir, "my 'odd' $(name).webp");
-copyFileSync(path.join(root, 'web/static/demo-before.webp'), input);
+copyFileSync(path.join(root, 'test/fixtures/portrait.webp'), input);
 const run = (...args) => spawnSync(process.execPath, [cli, input, '--mode', 'ink', ...args], { encoding: 'utf8' });
 const magic = (file) => readFileSync(file).subarray(0, 12).toString('latin1');
 test.after(() => rmSync(dir, { recursive: true, force: true }));
