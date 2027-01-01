@@ -30,7 +30,7 @@ export const t = {
         { h: 'What it handles well, and what it does not', list: ['Good in our tests: portraits, pets, shoes, furniture, cars.', 'Weak in our tests: grainy old photographs.', 'In one portrait it cut off hair that fell behind a raised arm.', 'Expect errors with glass, very fine hair against a busy background, and crowded scenes.', 'This was a small test of 10 openly licensed images. Check your result before using it.'] },
         { h: 'Check the privacy claim yourself', p: ['Open your browser developer tools, watch the Network tab and remove a background. You will see the model and runtime arrive. You will not see your image leave. The model is served by Hugging Face and the runtime by jsDelivr, so those services see your IP address.'] },
       ],
-      faq: [['Is it really free?', 'Yes. Processing happens on your computer, so there is no server bill to pass on. There are no credits, watermarks or size tiers.'], ['Can I use the results commercially?', 'The code is MIT licensed and the ormbg model is Apache-2.0, both of which allow commercial use. You still need the rights to the photo itself.'], ['Does it work offline?', 'The page itself has to load, so no. The images are still processed locally.']],
+      faq: [['Is it really free?', 'Yes. Processing happens on your computer, so there is no server bill to pass on. There are no credits, watermarks or size tiers.'], ['Can I use the results commercially?', 'The code is MIT licensed and the ormbg model is published under Apache-2.0; both allow commercial use. The model was partly trained on research datasets with their own terms, including non-commercial ones, so check that if it matters to your business. You also need the rights to the photo.'], ['Does it work offline?', 'The page itself has to load, so no. The images are still processed locally.']],
     },
     signature: {
       slug: 'remove-signature-background', title: 'Remove Background from a Signature (Free PNG)', h1: 'Make a signature transparent',
@@ -99,7 +99,7 @@ export const t = {
         { h: 'Qué hace bien y qué no', list: ['Bien en nuestras pruebas: retratos, mascotas, calzado, muebles y coches.', 'Flojo en nuestras pruebas: fotos antiguas con grano.', 'En un retrato cortó el pelo que caía detrás de un brazo levantado.', 'Puede fallar con vidrio, pelo muy fino sobre fondos recargados y escenas con mucha gente.', 'Fue una prueba pequeña, con 10 imágenes de licencia abierta. Revisa el resultado antes de usarlo.'] },
         { h: 'Comprueba la privacidad', p: ['Abre las herramientas de desarrollo del navegador, mira la pestaña Red y quita un fondo. Verás llegar el modelo y el motor, pero no verás salir tu imagen. Hugging Face sirve el modelo y jsDelivr el motor, así que esos servicios ven tu dirección IP.'] },
       ],
-      faq: [['¿De verdad es gratis?', 'Sí. El proceso ocurre en tu ordenador, así que no hay coste de servidor. No hay créditos, marcas de agua ni planes por tamaño.'], ['¿Puedo usar el resultado comercialmente?', 'El código tiene licencia MIT y el modelo ormbg Apache-2.0; ambas permiten uso comercial. Aun así necesitas los derechos de la foto.'], ['¿Funciona sin conexión?', 'No, la página tiene que cargarse. Las imágenes se procesan en tu dispositivo.']],
+      faq: [['¿De verdad es gratis?', 'Sí. El proceso ocurre en tu ordenador, así que no hay coste de servidor. No hay créditos, marcas de agua ni planes por tamaño.'], ['¿Puedo usar el resultado comercialmente?', 'El código tiene licencia MIT y el modelo ormbg se publica con Apache-2.0; ambas permiten uso comercial. El modelo se entrenó en parte con datos de investigación con sus propias condiciones, algunas no comerciales: revísalo si es importante para tu negocio. También necesitas los derechos de la foto.'], ['¿Funciona sin conexión?', 'No, la página tiene que cargarse. Las imágenes se procesan en tu dispositivo.']],
     },
     signature: {
       slug: 'quitar-fondo-firma', title: 'Quitar fondo a una firma gratis (PNG transparente)', h1: 'Firma con fondo transparente',
@@ -168,7 +168,7 @@ export const t = {
         { h: 'Ce qu’il réussit, et ce qu’il rate', list: ['Bon dans nos essais : portraits, animaux, chaussures, meubles, voitures.', 'Faible dans nos essais : vieilles photos granuleuses.', 'Sur un portrait, il a coupé des cheveux tombant derrière un bras levé.', 'Des erreurs sont probables avec le verre, les cheveux très fins sur fond chargé et les foules.', 'Essai réduit à 10 images sous licence libre. Vérifiez le résultat avant usage.'] },
         { h: 'Vérifiez la confidentialité', p: ['Ouvrez les outils de développement, onglet Réseau, puis détourez une image. Vous verrez arriver le modèle et le moteur, pas partir votre image. Hugging Face sert le modèle et jsDelivr le moteur : ces services voient votre adresse IP.'] },
       ],
-      faq: [['Est-ce vraiment gratuit ?', 'Oui. Le traitement se fait sur votre ordinateur, il n’y a donc pas de coût serveur. Ni crédits, ni filigrane, ni offre selon la taille.'], ['Puis-je utiliser le résultat commercialement ?', 'Le code est sous licence MIT et le modèle ormbg sous Apache-2.0, qui autorisent l’usage commercial. Il faut toujours détenir les droits sur la photo.'], ['Fonctionne-t-il hors ligne ?', 'Non, la page doit se charger. Les images sont traitées sur votre appareil.']],
+      faq: [['Est-ce vraiment gratuit ?', 'Oui. Le traitement se fait sur votre ordinateur, il n’y a donc pas de coût serveur. Ni crédits, ni filigrane, ni offre selon la taille.'], ['Puis-je utiliser le résultat commercialement ?', 'Le code est sous licence MIT et le modèle ormbg est publié sous Apache-2.0, qui autorisent l’usage commercial. Le modèle a été entraîné en partie sur des données de recherche ayant leurs propres conditions, dont certaines non commerciales : vérifiez-le si c’est important pour votre activité. Il faut aussi détenir les droits sur la photo.'], ['Fonctionne-t-il hors ligne ?', 'Non, la page doit se charger. Les images sont traitées sur votre appareil.']],
     },
     signature: {
       slug: 'detourer-signature', title: 'Détourer une signature gratuitement (PNG transparent)', h1: 'Signature sur fond transparent',
@@ -237,7 +237,7 @@ export const t = {
         { h: '擅长与不擅长', list: ['测试中表现好：人像、宠物、鞋子、家具、汽车。', '测试中表现差：颗粒感重的老照片。', '有一张人像中，抬起的手臂后面垂下的头发被切掉了。', '玻璃、复杂背景上的细发丝、人群场景可能出错。', '测试只用了 10 张开放许可图片，使用前请检查结果。'] },
         { h: '自行验证隐私', p: ['打开浏览器开发者工具的“网络”面板，再去除一次背景。你会看到模型和运行库下载进来，但看不到图片传出去。模型由 Hugging Face 提供，运行库由 jsDelivr 提供，因此这两个服务能看到你的 IP 地址。部分网络可能无法访问它们。'] },
       ],
-      faq: [['真的免费吗？', '是的。处理在你的电脑上完成，没有服务器成本。没有积分、水印或按尺寸收费。'], ['结果可以商用吗？', '代码采用 MIT 许可证，ormbg 模型采用 Apache-2.0，两者都允许商用。你仍需拥有照片本身的权利。'], ['可以离线使用吗？', '不可以，网页本身需要加载，但图片在本机处理。']],
+      faq: [['真的免费吗？', '是的。处理在你的电脑上完成，没有服务器成本。没有积分、水印或按尺寸收费。'], ['结果可以商用吗？', '代码采用 MIT 许可证，ormbg 模型以 Apache-2.0 发布，两者都允许商用。但该模型部分使用带有自身条款（含非商用条款）的研究数据集训练，如对你的业务重要，请自行确认。你还需拥有照片本身的权利。'], ['可以离线使用吗？', '不可以，网页本身需要加载，但图片在本机处理。']],
     },
     signature: {
       slug: 'signature-touming', title: '签名抠图：免费生成透明背景电子签名', h1: '把签名变成透明背景',

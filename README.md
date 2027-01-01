@@ -3,7 +3,7 @@
 Remove image backgrounds **on your own device**, in the browser or from your coding agent.
 No uploads, no account, no API key, no watermark.
 
-**Website:** https://nudarofficial.github.io/unbackdrop/ · English, Español, Français, 简体中文
+**Website:** not deployed yet. Run it locally (see [Develop](#develop)). English, Español, Français, 简体中文.
 
 ![Before and after](web/static/og.png)
 
@@ -19,11 +19,11 @@ Or copy `skills/remove-background` into your agent's skills folder.
 
 | Agent | Folder | How to call it | Status |
 |---|---|---|---|
-| Claude Code | `~/.claude/skills/` | `/remove-background photo.jpg` | Tested on Windows |
-| OpenAI Codex | `~/.agents/skills/` | `$remove-background` | Untested, follows its docs |
-| Cursor | `~/.cursor/skills/` | `/remove-background` | Untested, follows third-party guides |
-| Antigravity CLI | `.agents/skills/` | `/remove-background` | Untested |
-| Gemini CLI | `~/.gemini/skills/` plus [this command](integrations/gemini/remove-background.toml) in `~/.gemini/commands/` | `/remove-background` | Untested; Google is replacing it with Antigravity |
+| Claude Code | `~/.claude/skills/` | `/remove-background photo.jpg` | **Run end to end** (Claude Code 2.1.358, Windows 11, January 2027) |
+| OpenAI Codex | `~/.agents/skills/` | `$remove-background` | **Installer placed the files; the agent was never run** |
+| Cursor | `~/.cursor/skills/` | `/remove-background` | **Installer placed the files; the agent was never run** |
+| Antigravity CLI | `.agents/skills/` | `/remove-background` | **Documented only, untested** |
+| Gemini CLI | `~/.gemini/skills/` plus [this command](integrations/gemini/remove-background.toml) in `~/.gemini/commands/` | `/remove-background` | **Documented only, untested**; Google is replacing it with Antigravity |
 
 Attach an image **as a file path** (drag it into the terminal). A pasted image that has no path on disk cannot be processed by a script.
 
@@ -53,24 +53,25 @@ Downloads are pinned to a revision and verified by SHA-256.
 
 ## Browsers
 
-Tested on Windows 11, on a 2016 laptop (i7-6600U). Times are for one 720×480 photo once the model is loaded.
-
-| Browser | Result | Time per photo |
+| Browser | Status | Seconds per photo* |
 |---|---|---|
-| Google Chrome | Full test suite passes | about 11 to 22 s (8 to 15 s with cross-origin isolation) |
-| Microsoft Edge 159 | Photo and signature pass | about 11 s |
-| WebKit (Playwright build 26.0) | Photo and signature pass | about 26 to 34 s |
-| Firefox (Playwright build 142) | Photo and signature pass | about 230 s (165 s isolated). Real Firefox not yet measured |
+| Chrome 159 | Full test suite | 11 to 39 |
+| Firefox 162 | Timing run with the release build | 36 to 63 (25 to 33 with cross-origin isolation) |
+| Edge 159 | Photo and signature flows | 11 |
 | Safari, iPhone, Android | Not tested | |
+
+\* A 720×480 photo, model already loaded, on a 2016 laptop. The spread reflects machine load.
+Details and method: [docs/TESTING.md](docs/TESTING.md).
 
 ## Limits
 
-- Image quality was judged by eye on 10 openly licensed images. Mostly good on portraits, pets and products; weak on grainy old photos. On the demo portrait the default model cuts off hair behind the raised arm (`--hd` keeps it) and leaves a faint smudge by one shoulder.
+- The default model can lose parts of a subject. On the demo portrait it cuts off hair behind the raised arm (`--hd` keeps it).
+- Quality was judged by eye on 10 openly licensed images; weak on grainy old photos.
 - Images above 24 megapixels (16 on iPhone and iPad) are scaled down.
-- `--hd` gives better edges but took 5.5 minutes for one photo on the test laptop.
-- WebGPU is off by default (`?backend=webgpu`). Its fallback to WebAssembly is tested; GPU inference itself has never run, because the test machine's GPU lacks a required feature.
-- Large images can freeze the page for about a second while they are copied.
+- `--hd` took 5.5 minutes for one photo on the test laptop.
+- WebGPU is off by default; GPU inference has never been run.
 - Translations have not been reviewed by native speakers.
+- Model training data includes sets with non-commercial terms. See [THIRD-PARTY.md](THIRD-PARTY.md).
 
 ## Security
 
@@ -94,6 +95,6 @@ npm run serve      # http://localhost:4173
 Firefox and WebKit test builds hang while unpacking under Node 26. Install them with Node 22:
 `npx -y node@22 node_modules/playwright-core/cli.js install firefox webkit`
 
-[Research and strategy](docs/STRATEGY.md) · [Search setup and monitoring](docs/MONITORING.md) · [Third-party licences](THIRD-PARTY.md)
+[Testing](docs/TESTING.md) · [Third-party licences](THIRD-PARTY.md)
 
 MIT licence.

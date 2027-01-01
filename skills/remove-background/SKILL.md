@@ -36,7 +36,7 @@ description: Remove the background from an image on the user's computer and save
 | `--bg white` | Solid background instead of transparency |
 | `--out <path>` | Output file, or folder for several inputs |
 | `--format webp` | Lossless WebP instead of PNG (also implied by `--out name.webp`) |
-| `--hd` | BiRefNet-lite: better on difficult photos, but a 224 MB download, several GB of memory and minutes per image (5.5 on a 2016 laptop). Ask before using it |
+| `--hd` | BiRefNet-lite: better on difficult photos, but a 224 MB download, several GB of memory and minutes per image (5.5 on a 2016 laptop). Ask before using it. Its training data (DIS5K) is licensed for non-commercial use, so mention this if the user has commercial work |
 | `--sensitivity 0.8` | Ink mode: keep fainter strokes (0 to 1) |
 | `--force` | Overwrite an existing output |
 
